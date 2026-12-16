@@ -1,0 +1,50 @@
+name: Build Test and Run Jobs
+on: [push, workflow_dispatch]
+jobs:
+    lint-job:
+        runs-on: ubuntu-latest
+        steps:
+            - name: Fetch the codebase
+              uses: actions/checkout@v7 
+            - name: Install NodeJS
+              uses: actions/setup-node@v7
+              with:
+                    node-version: 20
+            - name: Install dependencies
+              run: npm ci
+            - name: Running lint command
+              run: npm run lint
+            - name: Printing a message
+              run: echo "Lint job executed successfully"
+    build-job:
+        needs: lint-job
+        runs-on: ubuntu-latest
+        steps:
+            - name: Fetch the codebase
+              uses: actions/checkout@v7 
+            - name: Install NodeJS
+              uses: actions/setup-node@v7
+              with:
+                    node-version: 20
+            - name: Install dependencies
+              run: npm ci
+            - name: running build command
+              run: npm run build
+            - name: Printing a message
+              run: echo "Build job executed successfully"
+    test-job:
+        needs: build-job
+        runs-on: ubuntu-latest
+        steps:
+            - name: Fetch the codebase
+              uses: actions/checkout@v7 
+            - name: Install NodeJS
+              uses: actions/setup-node@v7
+              with:
+                    node-version: 20
+            - name: Install dependencies
+              run: npm ci
+            - name: Running the test command
+              run: npm run test
+            - name: Printing a message
+              run: echo "Test job executed successfully"
