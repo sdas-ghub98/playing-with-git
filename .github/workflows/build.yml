@@ -13,6 +13,6 @@ jobs:
             - name: Install dependencies
               run: npm ci
             - name: running build command
-              run: npm build
+              run: npm run build
             - name: Printing a message
               run: echo "Build job executed successfully"
