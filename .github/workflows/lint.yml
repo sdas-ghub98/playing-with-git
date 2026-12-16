@@ -1,0 +1,12 @@
+name: Lint job
+on: push
+jobs:
+    lint-job:
+        runs-on: ubuntu-latest
+        steps:
+            - name: Fetch the codebase
+              uses: actions/checkout@v7 
+            - name: running lint command
+              run: eslint --ext .jsx --fix src
+            - name: Printing a message
+              run: echo "Lint job executed successfully"

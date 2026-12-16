@@ -1,0 +1,12 @@
+name: Test job
+on: push
+jobs:
+    test-job:
+        runs-on: ubuntu-latest
+        steps:
+            - name: Fetch the codebase
+              uses: actions/checkout@v7 
+            - name: Running the test command
+              run: vitest run
+            - name: Printing a message
+              run: echo "Test job executed successfully"

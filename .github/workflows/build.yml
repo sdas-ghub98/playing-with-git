@@ -1,0 +1,12 @@
+name: Build job
+on: push
+jobs:
+    build-job:
+        runs-on: ubuntu-latest
+        steps:
+            - name: Fetch the codebase
+              uses: actions/checkout@v7 
+            - name: running build command
+              run: vite build
+            - name: Printing a message
+              run: echo "Build job executed successfully"
